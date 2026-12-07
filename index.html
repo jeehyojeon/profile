@@ -14,6 +14,12 @@
   a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--rule); }
   a:hover { color: var(--accent); border-bottom-color: var(--accent); }
   p { text-wrap: pretty; }
+  html { scroll-behavior: smooth; }
+  [id^="res-"], [id^="pub-"] { scroll-margin-top: 56px; }
+  a.xref { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.03em; color: var(--accent); border-bottom: 1px solid transparent; width: fit-content; }
+  a.xref:hover { border-bottom-color: var(--accent); }
+  .status { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.03em; color: var(--accent); }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   @media (max-width: 760px) {
     body > div, .sc-host > div { padding: 44px 20px 64px !important; }
     header, section { grid-template-columns: 1fr !important; gap: 20px !important; width: auto !important; max-width: none !important; height: auto !important; }
@@ -68,10 +74,11 @@
         <div style="display: flex; flex-direction: column; gap: 12px">
           <div style="display: flex; flex-direction: column; gap: 4px">
             <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mid)">Task-specific · Clinical AI</span>
-            <h4 style="margin: 0; font-size: 17.5px; font-weight: 600; letter-spacing: -0.005em">Annotator disagreement</h4>
+            <h4 style="margin: 0; font-size: 17.5px; font-weight: 600; letter-spacing: -0.005em" id="res-disagreement">Annotator disagreement</h4>
           </div>
           <p style="margin: 0; font-size: 16.5px; line-height: 1.6; color: var(--mid); max-width: 60ch">Experts often disagree on the same image. Working with a partner fertility clinic, I train models on the full spread of expert opinions so they can flag contested cases and defer to experts.</p>
           <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.04em; color: var(--mid); border: 1px solid var(--rule); padding: 4px 9px">annotator disagreement</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.04em; color: var(--mid); border: 1px solid var(--rule); padding: 4px 9px">visual ambiguity</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.04em; color: var(--mid); border: 1px solid var(--rule); padding: 4px 9px">expert-in-the-loop</span></div>
+          <a href="#pub-soda" class="xref">↓ Paper: SODA, AAAI 2027</a>
         </div>
       </div>
 
@@ -80,20 +87,22 @@
         <div style="display: flex; flex-direction: column; gap: 12px">
           <div style="display: flex; flex-direction: column; gap: 4px">
             <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mid)">Methodology</span>
-            <h4 style="margin: 0; font-size: 17.5px; font-weight: 600; letter-spacing: -0.005em">Annotation refinement</h4>
+            <h4 style="margin: 0; font-size: 17.5px; font-weight: 600; letter-spacing: -0.005em" id="res-refinement">Annotation refinement</h4>
           </div>
           <p style="margin: 0; font-size: 16.5px; line-height: 1.6; color: var(--mid); max-width: 60ch">When a guideline leaves labels undetermined, experts fill the gaps differently. I use VLM judges to check labels against a rubric, hand unresolved cases to experts, and refine the rubric each round.</p>
           <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.04em; color: var(--mid); border: 1px solid var(--rule); padding: 4px 9px">annotation refinement</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.04em; color: var(--mid); border: 1px solid var(--rule); padding: 4px 9px">VLM-as-a-judge</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.04em; color: var(--mid); border: 1px solid var(--rule); padding: 4px 9px">human-AI collaboration</span></div>
+          <span class="status">● In progress</span>
         </div>
       </div>
 
       <div style="display: flex; flex-direction: column; gap: 12px; padding-top: 8px; border-top: 1px dotted var(--rule)">
         <div style="display: flex; flex-direction: column; gap: 4px">
           <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mid)">Application</span>
-          <h4 style="margin: 0; font-size: 17.5px; font-weight: 600; letter-spacing: -0.005em">Reproductive health</h4>
+          <h4 style="margin: 0; font-size: 17.5px; font-weight: 600; letter-spacing: -0.005em" id="res-application">Reproductive health</h4>
         </div>
         <p style="margin: 0; font-size: 16.5px; line-height: 1.6; color: var(--mid); max-width: 60ch">An understudied area in machine learning. I use topic modeling on the women's reproductive health literature to map research trends.</p>
         <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.04em; color: var(--mid); border: 1px solid var(--rule); padding: 4px 9px">literature mining</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.04em; color: var(--mid); border: 1px solid var(--rule); padding: 4px 9px">topic modeling</span></div>
+        <a href="#pub-nano" class="xref">↓ Paper: Nano Convergence, 2026</a>
       </div>
 
     </div>
@@ -119,16 +128,18 @@
     <h2 style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mid)">Publications</h2>
     <div style="display: flex; flex-direction: column; gap: 22px">
       <div style="display: flex; flex-direction: column; gap: 6px">
-        <span style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--mid)">2027.02</span>
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--mid)" id="pub-soda">2027.02</span>
         <div style="max-width: 62ch">
+          <a href="#res-disagreement" class="xref" style="display: inline-block; margin-bottom: 4px">↑ Annotator disagreement</a>
           <div style="font-size: 16.5px; font-weight: 500; line-height: 1.45"><a href="https://openreview.net/forum?id=UYd4DRWazZ" target="_blank" rel="noopener">SODA: Learning from Annotation Disagreement for Reliable Automated Assistance in Sperm Morphology Assessment</a></div>
           <div style="font-size: 15px; color: var(--mid); margin-top: 5px; line-height: 1.5"><strong style="font-weight: 600; color: var(--ink);">J Jeon</strong>, S Lee, Y Kim, J Seo, H Go, KH Choi, S Yoo, SY Park, HJ Choi, J Ahn, JH Kim, S Yoon</div>
           <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--mid); margin-top: 5px; letter-spacing: 0.03em"><em style="font-style: italic">AAAI 2027, AI for Social Impact Track</em></div>
         </div>
       </div>
       <div style="display: flex; flex-direction: column; gap: 6px">
-        <span style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--mid)">2026.05</span>
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--mid)" id="pub-nano">2026.05</span>
         <div style="max-width: 62ch">
+          <a href="#res-application" class="xref" style="display: inline-block; margin-bottom: 4px">↑ Reproductive health</a>
           <div style="font-size: 16.5px; font-weight: 500; line-height: 1.45">AI-driven text mining of the female reproductive system: enabling multiscale biomedical modeling and personalized medicine</div>
           <div style="font-size: 15px; color: var(--mid); margin-top: 5px; line-height: 1.5">G Lee*, <strong style="font-weight: 600; color: var(--ink);">J Jeon*</strong>, SJ Ham*, et al.</div>
           <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--mid); margin-top: 5px; letter-spacing: 0.03em"><em style="font-style: italic">Nano Convergence (IF 13.8)</em></div>

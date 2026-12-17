@@ -27,6 +27,12 @@
   a.xref:hover { border-bottom-color: var(--accent); }
   .status { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.03em; color: var(--accent); }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  details.notes summary { cursor: pointer; list-style: none; font-size: 16.5px; font-weight: 500; width: fit-content; }
+  details.notes summary::-webkit-details-marker { display: none; }
+  details.notes summary::before { content: "▸"; display: inline-block; width: 1.2em; color: var(--accent); }
+  details.notes[open] summary::before { content: "▾"; }
+  details.notes summary:hover { color: var(--accent); }
+  details.notes summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   @media (max-width: 760px) {
     body > div, .sc-host > div { padding: 44px 20px 64px !important; }
     header, section { grid-template-columns: 1fr !important; gap: 20px !important; width: auto !important; max-width: none !important; height: auto !important; }
@@ -169,6 +175,19 @@
         <div style="font-size: 15px; color: var(--mid); line-height: 1.5">Into Chinese dramas — now <em>Pursuit of Jade</em>!</div>
       </div>
     </div>
+  </section>
+
+  <section style="display: grid; grid-template-columns: 168px 1fr; gap: 48px; padding: 40px 0; border-bottom: 1px solid var(--rule)">
+    <h2 style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mid)">Notes</h2>
+    <details class="notes" id="notes" style="max-width: 62ch">
+      <summary>Why I do this work</summary>
+      <div style="display: flex; flex-direction: column; gap: 14px; margin-top: 16px">
+        <p style="margin: 0; font-size: 16px; line-height: 1.7; color: var(--mid)">Many people now meet AI with fear, and with contempt. I understand both, but I do not believe contempt has ever changed the world. Hope does. Cynicism is the easiest response: it offers no alternative, only a moment of superiority followed by despair. Hope is harder. You have to move to hold it, and move again to make it real.</p>
+        <p style="margin: 0; font-size: 16px; line-height: 1.7; color: var(--mid)">My hope for AI is that it can be used for people. It can take on work that no one wants to do but someone must: the long, repetitive labor of labeling data, or simply listening when someone needs to be heard. Many people carry their pain alone: older people facing solitude, children still fragile in a world they do not yet understand, and everyone else, each for reasons of their own. AI is built mostly by companies chasing profit, yet it should reach these people too, even when it does not pay.</p>
+        <p style="margin: 0; font-size: 16px; line-height: 1.7; color: var(--mid)">That is why this moment calls for humanity and philosophy more than ever. What I truly love is people. I want everyone to have enough to eat and a fuller life, and the people around me to be happier. It is an idealistic wish, but I wonder whether, through AI, I can come a little closer to it.</p>
+        <p style="margin: 0; font-size: 16px; line-height: 1.7; color: var(--mid)">In research, this becomes a question of alignment: not only with humans in general, but with a particular domain, and one day with a particular person. I am still building the perspective this calls for, and I am willing to sit through the slow, repetitive work it takes. Finding a problem that brings the vision closer, designing a way to solve it, and building it myself is the part I enjoy most.</p>
+      </div>
+    </details>
   </section>
 
   <section style="display: grid; grid-template-columns: 168px 1fr; gap: 48px; padding: 40px 0 0">

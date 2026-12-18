@@ -33,6 +33,16 @@
   details.notes[open] summary::before { content: "▾"; }
   details.notes summary:hover { color: var(--accent); }
   details.notes summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  details.more { margin-top: 8px; }
+  details.more summary { cursor: pointer; list-style: none; width: fit-content; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.03em; color: var(--accent); }
+  details.more summary::-webkit-details-marker { display: none; }
+  details.more summary::before { content: "▸ "; }
+  details.more[open] summary::before { content: "▾ "; }
+  details.more summary:hover { text-decoration: underline; }
+  details.more summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  details.more figure { margin: 18px 0 0; display: flex; flex-direction: column; gap: 6px; }
+  details.more img { display: block; max-width: 100%; height: auto; background: #fff; border: 1px solid var(--rule); border-radius: 2px; }
+  details.more figcaption { font-size: 13.5px; line-height: 1.5; color: var(--mid); }
   @media (max-width: 760px) {
     body > div, .sc-host > div { padding: 44px 20px 64px !important; }
     header, section { grid-template-columns: 1fr !important; gap: 20px !important; width: auto !important; max-width: none !important; height: auto !important; }
@@ -142,6 +152,12 @@
         <div style="max-width: 62ch">
           <div style="font-size: 16.5px; font-weight: 500; line-height: 1.45"><a href="https://arxiv.org/abs/2612.24339" target="_blank" rel="noopener">SODA: Learning from Annotation Disagreement for Reliable Automated Assistance in Sperm Morphology Assessment</a> <a href="#res-disagreement" class="xref" style="margin-left: 6px; white-space: nowrap">↑ Annotator disagreement</a></div>
           <div style="font-size: 15px; color: var(--mid); margin-top: 5px; line-height: 1.5"><strong style="font-weight: 600; color: var(--ink);">Jeehyo Jeon</strong>, Sangho Lee, Yerim Kim, Joon Seo, Hyeonji Go, Kyoung Hee Choi, Saeim Yoo, Seong Yeon Park, Hye Jin Choi, Jungho Ahn, Jee Hyun Kim<sup>†</sup>, Susik Yoon<sup>†</sup></div>
+          <details class="more">
+            <summary>Details</summary>
+            <figure><img src="./soda-fig1.png" alt="Clinical sperm morphology assessment and dataset annotation with five annotators per sperm head" loading="lazy" style="width: 420px"><figcaption><strong style="font-weight: 600; color: var(--ink)">Problem.</strong> In clinical practice, embryologists judge each sperm head against the WHO standard. When five annotators label the same head, their votes often split.</figcaption></figure>
+            <figure><img src="./soda-fig2.png" alt="SODA pipeline: YOLO localization and head alignment, then disagreement-aware classification with a Beta-Binomial head" loading="lazy" style="width: 100%"><figcaption><strong style="font-weight: 600; color: var(--ink)">Method.</strong> SODA localizes and aligns each head, then predicts a Beta distribution over P(normal), giving both a prediction and a disagreement score that flags cases for expert review.</figcaption></figure>
+            <figure><img src="./soda-fig3.png" alt="Localization results and detected crops ordered from low to high disagreement score, with Beta densities for a unanimous and a contested case" loading="lazy" style="width: 100%"><figcaption><strong style="font-weight: 600; color: var(--ink)">Results.</strong> Detected heads ordered by disagreement score. Unanimous cases score low, while contested cases score high.</figcaption></figure>
+          </details>
         </div>
       </div>
       <div style="display: flex; flex-direction: column; gap: 6px">
